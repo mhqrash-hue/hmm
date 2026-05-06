@@ -1,0 +1,180 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050814;
+    /* Deep night sky color */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Amiri', serif;
+}
+
+#stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+}
+
+.page {
+    overflow: hidden;
+    position: relative;
+}
+
+/* Page shading for depth */
+.page.--left {
+    border-right: 0;
+    box-shadow: inset -10px 0 20px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.page.--right {
+    border-left: 0;
+    box-shadow: inset 10px 0 20px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.page-cover {
+    background-color: #0f172a;
+    border: 2px solid #1e293b;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.inside-cover {
+    background-image: repeating-linear-gradient(45deg,
+            #111827,
+            #111827 10px,
+            #0f172a 10px,
+            #0f172a 20px);
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.cover-text-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.back-cover {
+    background-color: #0f172a;
+    background-image: none;
+}
+
+.text-page {
+    padding: 30px 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.chapter-title {
+    font-family: 'Aref Ruqaa', serif;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.sub-chapter {
+    font-family: 'Amiri', serif;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 10px;
+    opacity: 0.8;
+}
+
+.text-content {
+    flex-grow: 1;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.text-content p {
+    text-indent: 0;
+    margin-bottom: 15px;
+}
+
+/* === THEMATIC STYLES === */
+
+/* Heaven Pages (White glow) */
+.page.heaven {
+    background-color: #fdfdfd;
+    color: #1a1a1a;
+    border: 1px solid #e0e0e0;
+}
+
+.page.heaven::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 50px rgba(255, 255, 255, 1), inset 0 0 100px rgba(255, 250, 240, 0.8);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page.heaven .chapter-title {
+    color: #3b2a1a;
+}
+
+/* Earth Pages (Ash fading, dark black) */
+.page.earth {
+    background-color: #121212;
+    color: #b0b0b0;
+    border: 1px solid #2a2a2a;
+}
+
+.page.earth::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Ash-like radial gradient and noise overlay */
+    background:
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.85) 100%),
+        url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.15"/%3E%3C/svg%3E');
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page.earth .chapter-title {
+    color: #d1d1d1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.page.earth .text-content {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
